@@ -1,0 +1,33 @@
+--- Set the motd for a server.
+---
+--- ```lua
+--- caravel.motd.Banner{
+---   message = "You rock!",
+--- }
+--- ```
+export type Params = {
+  --- The message to be shown.
+  message: string,
+  --- File to write the message to. Defaults to `"/etc/motd"`.
+  path: string?,
+}
+
+--- What a declaration returns.
+export type Returns = {
+  --- The message shown.
+  message: string,
+  --- File the message is in.
+  path: string,
+}
+
+return function(p: Params): Returns
+  local path = p.path or "/etc/motd"
+  local hostname = facts.network.hostname or "this server"
+
+  caravel.core.File{
+    path = p.path or "/etc/motd",
+    content = "Welcome to " .. hostname .. "\n\n" .. p.message .. "\n",
+  }
+
+  return { path = path, message = p.message }
+end

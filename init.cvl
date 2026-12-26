@@ -1,0 +1,4 @@
+caravel.motd.Banner{
+  message = "Ask me before changing anything",
+  path = "/tmp/motd",
+}

@@ -1,0 +1,4 @@
+entrypoint = "init.cvl"
+
+[modules]
+motd = { path = "modules/motd" }
