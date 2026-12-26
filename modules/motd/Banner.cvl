@@ -3,6 +3,8 @@
 --- ```lua
 --- caravel.motd.Banner{
 ---   message = "You rock!",
+---   style = "box",
+---   contacts = { "lucas" },
 --- }
 --- ```
 export type Params = {
@@ -10,6 +12,10 @@ export type Params = {
   message: string,
   --- File to write the message to. Defaults to `"/etc/motd"`.
   path: string?,
+  --- How it looks. Defaults to `"plain"`.
+  style: ("plain" | "box")?,
+  --- People to ask for help.
+  contacts: { string }?,
 }
 
 --- What a declaration returns.
@@ -22,11 +28,16 @@ export type Returns = {
 
 return function(p: Params): Returns
   local path = p.path or "/etc/motd"
-  local hostname = facts.network.hostname or "this server"
 
   caravel.core.File{
-    path = p.path or "/etc/motd",
-    content = "Welcome to " .. hostname .. "\n\n" .. p.message .. "\n",
+    path = path,
+    template = "templates/banner.tmpl",
+    vars = {
+      hostname = facts.network.hostname,
+      message = p.message,
+      style = p.style or "plain",
+      contacts = p.contacts or {},
+    },
   }
 
   return { path = path, message = p.message }

@@ -4,9 +4,13 @@
 
 Set the motd for a server.
 
+## Examples
+
 ```lua
 caravel.motd.Banner{
   message = "You rock!",
+  style = "box",
+  contacts = { "lucas" },
 }
 ```
 
@@ -16,6 +20,8 @@ caravel.motd.Banner{
 |---|---|---|
 | `message` | string | **Required.** The message to be shown. |
 | `path` | string | File to write the message to. Defaults to `"/etc/motd"`. |
+| `style` | "plain", "box" | How it looks. Defaults to `"plain"`. |
+| `contacts` | list of strings | People to ask for help. |
 
 ## Metaparameters
 

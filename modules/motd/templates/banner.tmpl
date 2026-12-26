@@ -1,0 +1,12 @@
+<% if style == "box" then %>
+########################################
+<% end %>
+  Welcome to <%= hostname %>
+
+  <%= message %>
+<% for _, contact in contacts do %>
+  Contact: <%= contact %>
+<% end %>
+<% if style == "box" then %>
+########################################
+<% end %>

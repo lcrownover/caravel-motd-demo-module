@@ -1,4 +1,15 @@
-caravel.motd.Banner{
-  message = "Ask me before changing anything",
-  path = "/tmp/motd",
+local reload = caravel.core.Exec{
+  name = "say the banner changed",
+  command = "echo 'the banner changed' >> /tmp/motd.log",
+  manual = true,
 }
+
+local banner = caravel.motd.Banner{
+  message = "Ask the owner before changing anything",
+  path = "/tmp/motd",
+  style = "box",
+  contacts = { "lucas", "patrick" },
+  on_change = reload.run,
+}
+
+print("the banner is in " .. banner.path)
